@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* MAPULI B2C 디자인 토큰 — 베이지·크림 + 올리브그린 + 테라코타피치 (코치와의 티타임 감성)
+   화면 코드는 이 이름들만 쓴다:
+   배경/면: bg-cream, bg-sand  ·  글자: text-cocoa, text-mocha
+   포인트(테라코타피치): bg-peach, bg-terra, bg-terra-deep, text-terra-deep
+   자연/성장(올리브그린): bg-olive, bg-olive-soft, text-olive, text-olive-deep, bg-sage */
+@theme {
+  --color-cream: #faf6f0;
+  --color-sand: #f0e6d8;
+  --color-peach: #f7cdae;
+  --color-terra: #e8967a;
+  --color-terra-deep: #d4735a;
+  --color-cocoa: #4a3f35;
+  --color-mocha: #8b7d6f;
+  --color-sage: #a8bca1;
+  --color-olive-soft: #e4e8d6;
+  --color-olive: #8a9a5b;
+  --color-olive-deep: #5f6b3a;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-cocoa);
+}
+
+/* 화면 전환 페이드 (app/template.tsx + ERP 탭 전환이 함께 쓴다) */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-fade {
+  animation: page-fade-in 0.35s ease-out;
+}
